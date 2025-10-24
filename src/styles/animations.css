@@ -1,0 +1,222 @@
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.cat-wrapper {
+  width: 250px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --animation-speed: 1s;
+}
+
+.cat-image {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  will-change: transform;
+}
+
+/* Dancing Animation - combines all movements */
+.cat-wrapper.dancing .cat-image {
+  animation:
+    dance-move calc(var(--animation-speed) * 2) ease-in-out infinite;
+}
+
+/* Combined Dance Move with Gun Shooting */
+@keyframes dance-move {
+  /* Start - Normal position */
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+  }
+
+  /* Jump up + lean back preparing to shoot */
+  10% {
+    transform: translateY(-30px) translateX(-5px) rotate(-8deg) scale(1);
+  }
+
+  /* Shoot forward! - extend and thrust */
+  20% {
+    transform: translateY(-25px) translateX(20px) rotate(5deg) scale(1.1, 0.95);
+  }
+
+  /* Recoil from shot */
+  25% {
+    transform: translateY(-20px) translateX(15px) rotate(3deg) scale(0.95, 1.05);
+  }
+
+  /* Land and shake left */
+  35% {
+    transform: translateY(0) translateX(-15px) rotate(-10deg) scale(1);
+  }
+
+  /* Jump and rotate right */
+  45% {
+    transform: translateY(-25px) translateX(10px) rotate(15deg) scale(1);
+  }
+
+  /* Shoot again! */
+  55% {
+    transform: translateY(-20px) translateX(25px) rotate(8deg) scale(1.15, 0.9);
+  }
+
+  /* Recoil */
+  60% {
+    transform: translateY(-15px) translateX(20px) rotate(5deg) scale(0.9, 1.1);
+  }
+
+  /* Shake right */
+  70% {
+    transform: translateY(0) translateX(15px) rotate(12deg) scale(1);
+  }
+
+  /* Spin and jump */
+  80% {
+    transform: translateY(-35px) translateX(0) rotate(-15deg) scale(1);
+  }
+
+  /* Final shake */
+  90% {
+    transform: translateY(-10px) translateX(-10px) rotate(-5deg) scale(1);
+  }
+
+  /* Return to start */
+  100% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+/* Controls Container */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Control Button Styles */
+.control-button {
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 3px solid white;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.control-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.control-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Speed Controls */
+.speed-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 1rem 1.5rem;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+}
+
+.speed-label {
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-right: 0.5rem;
+}
+
+.speed-button {
+  padding: 0.5rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: white;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.speed-button:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.speed-button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cat-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+
+  .control-button {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+
+  .speed-controls {
+    padding: 0.8rem 1.2rem;
+    gap: 0.8rem;
+  }
+
+  .speed-button {
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cat-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+
+  .control-button {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .dancing-cat-container {
+    gap: 2rem;
+  }
+
+  .speed-controls {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .speed-label {
+    font-size: 0.9rem;
+  }
+
+  .speed-button {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+}
